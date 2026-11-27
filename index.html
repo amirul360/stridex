@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1422">
+  <meta name="description" content="StrideX sample running dashboard by PaceNova.">
+  <title>StrideX | Run Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="StrideX dashboard"><span class="brand-icon" data-icon="bolt"></span><span><strong>Stride<i>X</i></strong><small>BY PACENOVA</small></span></a>
+    <span class="demo phone-demo"><span></span>Demo data</span>
+    <nav aria-label="Dashboard navigation">
+      <a class="nav-link active" href="#overview" aria-current="location"><span data-icon="grid"></span>Overview</a>
+      <a class="nav-link" href="#activity"><span data-icon="route"></span>Run activity</a>
+      <a class="nav-link" href="#summary"><span data-icon="chart"></span>Run summary</a>
+    </nav>
+    <div class="side-bottom"><span class="avatar">AM</span><div><strong>Alex Morgan</strong><small>Demo profile</small></div></div>
+  </aside>
+  <div class="workspace" id="overview">
+    <header class="topbar"><span><span class="muted">StrideX</span><span class="slash">/</span>Run dashboard</span><span class="demo"><span></span>Demo data</span></header>
+    <main>
+      <div class="intro"><div><h1>Good morning, Alex.</h1><p>Here's how your morning run is going.</p></div><span class="date"><span data-icon="calendar"></span><time datetime="2024-06-15T07:12">Sat, 15 Jun 2024</time></span></div>
+      <section class="pacer panel" aria-labelledby="pacer-title">
+        <div class="pacer-message">
+          <div class="eyebrow"><span data-icon="bolt"></span> Virtual pacer</div>
+          <h2 id="pacer-title">You're on pace!</h2>
+          <p id="pacer-note" aria-live="polite">You're 8 seconds per km ahead of your target pace.</p>
+          <button id="pause" class="pause" type="button"><span data-icon="pause"></span><span id="pause-label">Pause run</span></button>
+        </div>
+        <div class="pace-gauge" aria-hidden="true"><div class="gauge-outer"></div><div class="gauge-ring"></div><div class="gauge-inner"></div><span data-icon="bolt"></span></div>
+        <div class="pace-readings">
+          <div><span>Target pace</span><strong>5:00<small> /km</small></strong></div>
+          <div><span>Current pace</span><strong class="accent">4:52<small> /km</small></strong></div>
+        </div>
+      </section>
+      <section class="metrics" aria-label="Current run metrics">
+        <article class="panel metric"><span class="metric-icon" data-icon="pin"></span><div><h2>Distance</h2><strong>5.20 <small>km</small></strong></div></article>
+        <article class="panel metric"><span class="metric-icon" data-icon="timer"></span><div><h2>Elapsed time</h2><strong id="clock">28:36</strong></div></article>
+        <article class="panel metric"><span class="metric-icon flame" data-icon="flame"></span><div><h2>Calories</h2><strong>320 <small>kcal</small></strong></div></article>
+        <article class="panel metric"><span class="metric-icon heart" data-icon="heart"></span><div><h2>Heart rate</h2><strong>148 <small>bpm</small></strong></div></article>
+      </section>
+      <div class="detail-grid">
+        <section class="panel activity" id="activity" aria-labelledby="activity-title">
+          <div class="section-head"><div><h2 id="activity-title">Run activity</h2><p>Lakeview Loop</p></div><div class="tabs" role="tablist" aria-label="Run activity views"><button id="map-tab" role="tab" aria-selected="true" aria-controls="map-panel">Map</button><button id="splits-tab" role="tab" aria-selected="false" aria-controls="splits-panel" tabindex="-1">Splits</button><button id="charts-tab" role="tab" aria-selected="false" aria-controls="charts-panel" tabindex="-1">Charts</button></div></div>
+          <div class="activity-panel map-panel" id="map-panel" role="tabpanel" aria-labelledby="map-tab">
+            <canvas id="map" width="900" height="450" role="img" aria-label="Sample running route circling Lakeview Lake, with a start marker on the northwest shore and a checkpoint on the east side"></canvas>
+            <div class="map-controls" aria-label="Map zoom"><button id="zoom-in" type="button" aria-label="Zoom in">+</button><button id="zoom-out" type="button" aria-label="Zoom out">&minus;</button></div>
+            <span class="map-key"><i></i>Run route</span>
+          </div>
+          <div class="activity-panel" id="splits-panel" role="tabpanel" aria-labelledby="splits-tab" hidden></div>
+          <div class="activity-panel large-chart" id="charts-panel" role="tabpanel" aria-labelledby="charts-tab" hidden><canvas id="chart-large" role="img" aria-label="Run pace chart. Pace starts near 5 minutes 29 seconds per kilometer and finishes near 4 minutes 52 seconds per kilometer."></canvas></div>
+          <div class="activity-footer"><span data-icon="pin"></span> Lakeview Park <span class="footer-distance">5.20 km</span></div>
+        </section>
+        <section class="panel summary" id="summary" aria-labelledby="summary-title">
+          <div class="section-head"><div><h2 id="summary-title">Run summary</h2><p>Morning run <span class="mid-dot">&middot;</span> 7:12 AM</p></div><span class="summary-icon" data-icon="chart"></span></div>
+          <dl class="summary-metrics"><div><dt>Avg. pace</dt><dd>5:02 <small>/km</small></dd></div><div><dt>Elevation gain</dt><dd>24 <small>m</small></dd></div></dl>
+          <div class="summary-chart"><h3>Pace analysis <small>min/km</small></h3><canvas id="chart" role="img" aria-label="Sample pace trend, varying from 4 minutes 47 seconds to 5 minutes 29 seconds per kilometer."></canvas></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
