@@ -17,6 +17,7 @@
       <a class="nav-link active" href="#overview" aria-current="location"><span data-icon="grid"></span>Overview</a>
       <a class="nav-link" href="#activity"><span data-icon="route"></span>Run activity</a>
       <a class="nav-link" href="#summary"><span data-icon="chart"></span>Run summary</a>
+      <a class="nav-link" href="#glass" aria-label="Glass display"><span data-icon="glasses"></span>Glass</a>
     </nav>
     <div class="side-bottom"><span class="avatar">AM</span><div><strong>Alex Morgan</strong><small>Demo profile</small></div></div>
   </aside>
@@ -61,6 +62,39 @@
           <div class="summary-chart"><h3>Pace analysis <small>min/km</small></h3><canvas id="chart" role="img" aria-label="Sample pace trend, varying from 4 minutes 47 seconds to 5 minutes 29 seconds per kilometer."></canvas></div>
         </section>
       </div>
+      <section class="panel glass" id="glass" aria-labelledby="glass-title">
+        <div class="section-head"><div><h2 id="glass-title">Glass display</h2><p>Choose what appears in your StrideX lenses.</p></div><span class="summary-icon" data-icon="glasses"></span></div>
+        <div class="glass-layout">
+          <div class="glass-preview">
+            <div class="glass-lens" role="group" aria-label="Simulated lens preview">
+              <div class="glass-horizon" aria-hidden="true"></div>
+              <div class="glass-path" data-glass="path"><span class="sr-only">Running path</span><span aria-hidden="true"></span></div>
+              <div class="glass-runner" data-glass="pacer"><span data-icon="runner"></span><span>3D pacer</span></div>
+              <div class="hud-readings">
+                <div class="hud-reading" data-glass="target"><span>Target pace</span><strong>5:00 <small>/km</small></strong></div>
+                <div class="hud-reading" data-glass="pace"><span>Current pace</span><strong>4:52 <small>/km</small></strong></div>
+                <div class="hud-reading" data-glass="timer"><span>Timer</span><strong id="glass-clock">28:36</strong></div>
+                <div class="hud-reading" data-glass="distance"><span>Distance</span><strong>5.20 <small>km</small></strong></div>
+                <div class="hud-reading" data-glass="heart" hidden><span>Heart rate</span><strong>148 <small>bpm</small></strong></div>
+                <div class="hud-reading" data-glass="calories" hidden><span>Calories</span><strong>320 <small>kcal</small></strong></div>
+              </div>
+              <p class="glass-empty" id="glass-empty" hidden>Display clear</p>
+            </div>
+            <p class="glass-caption">Simulated lens preview</p>
+          </div>
+          <fieldset class="glass-settings" id="glass-settings">
+            <legend>Show on lenses</legend>
+            <label><input type="checkbox" value="pacer" checked>3D pacer</label>
+            <label><input type="checkbox" value="path" checked>Running path</label>
+            <label><input type="checkbox" value="timer" checked>Timer</label>
+            <label><input type="checkbox" value="distance" checked>Distance</label>
+            <label><input type="checkbox" value="target" checked>Target pace</label>
+            <label><input type="checkbox" value="pace" checked>Current pace</label>
+            <label><input type="checkbox" value="heart">Heart rate</label>
+            <label><input type="checkbox" value="calories">Calories</label>
+          </fieldset>
+        </div>
+      </section>
     </main>
   </div>
 </body>

@@ -10,6 +10,8 @@ const icons = {
   heart: '<path d="M12 21 4 13a5 5 0 0 1 8-6 5 5 0 0 1 8 6z"/>',
   pause: '<path d="M9 5v14M15 5v14" stroke-width="3"/>',
   play: '<path d="m8 5 12 7-12 7z" fill="currentColor"/>',
+  glasses: '<path d="M2 10h2m16 0h2M9.5 12h5"/><rect x="3" y="9" width="7" height="7" rx="3"/><rect x="14" y="9" width="7" height="7" rx="3"/>',
+  runner: '<circle cx="15" cy="4.5" r="2"/><path d="m5 10 4-3 4 1 4 4h4m-7-3-4 6 4 2 1 5m-5-7-3 4H3"/>',
 };
 
 const icon = (name) => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
@@ -42,9 +44,11 @@ selectNav();
 
 let elapsed = 28 * 60 + 36;
 const clock = document.querySelector('#clock');
+const glassClock = document.querySelector('#glass-clock');
 function tick() {
   elapsed += 1;
   clock.textContent = Math.floor(elapsed / 60) + ':' + String(elapsed % 60).padStart(2, '0');
+  glassClock.textContent = clock.textContent;
 }
 let interval = setInterval(tick, 1000);
 const pause = document.querySelector('#pause');
@@ -62,6 +66,37 @@ pause.addEventListener('click', () => {
   document.querySelector('#pause-label').textContent = isRunning ? 'Resume run' : 'Pause run';
   document.querySelector('#pacer-title').textContent = isRunning ? 'Run paused' : "You're on pace!";
   paceNote.textContent = isRunning ? 'Your demo timer is paused.' : runningNote;
+});
+
+const glassSettings = document.querySelector('#glass-settings');
+const glassChoices = [...glassSettings.querySelectorAll('input[type="checkbox"]')];
+const glassStorageKey = 'stridex.glass-display';
+
+function updateGlassPreview() {
+  glassChoices.forEach((choice) => {
+    document.querySelector('[data-glass="' + choice.value + '"]').hidden = !choice.checked;
+  });
+  document.querySelector('#glass-empty').hidden = glassChoices.some((choice) => choice.checked);
+}
+
+try {
+  const saved = JSON.parse(localStorage.getItem(glassStorageKey));
+  if (Array.isArray(saved)) {
+    glassChoices.forEach((choice) => { choice.checked = saved.includes(choice.value); });
+  }
+} catch {
+  // The default display still works when storage is unavailable.
+}
+updateGlassPreview();
+
+glassSettings.addEventListener('change', () => {
+  updateGlassPreview();
+  try {
+    const selected = glassChoices.filter((choice) => choice.checked).map((choice) => choice.value);
+    localStorage.setItem(glassStorageKey, JSON.stringify(selected));
+  } catch {
+    // The preview still responds when preferences cannot be saved.
+  }
 });
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
