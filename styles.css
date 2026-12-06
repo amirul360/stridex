@@ -107,6 +107,7 @@ tbody tr:last-child td{border-bottom:0}
 .glass-lens{position:relative;isolation:isolate;overflow:hidden;border:2px solid #325c73;border-radius:36px 36px 65px 65px;background:linear-gradient(#142e48 12%,#284b60 37%,#112738 38%,#070f1a 88%);box-shadow:inset 0 0 24px #5dccf02b}
 .glass-horizon{position:absolute;inset:37% 0 0;background:linear-gradient(#142737,#0c1827);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
 .glass-path{position:absolute;inset:38% 0 0;filter:drop-shadow(0 0 8px #20dcff)}
+.glass-path{position:absolute;inset:38% 0 0;filter:drop-shadow(0 0 8px #20dcff)}
 .glass-path::before,.glass-path::after,.glass-path>span:last-child{content:"";position:absolute;inset:0}
 
 .glass-path>span:last-child{background:repeating-linear-gradient(to bottom,transparent 0 12px,#42eaff 12px 20px);clip-path:polygon(49.8% 0,50.2% 0,52% 100%,48% 100%)}
